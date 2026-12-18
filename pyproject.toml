@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/affms"]
+
+[project]
+name = "affms"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.7.1",
+    "safetensors",
+    "huggingface-hub",
+    "zarr>=3,<4",
+    "numpy>=2",
+    "scipy",
+    "dask[array]",
+    "cloudpickle",
+    "pydantic>=2",
+    "mia-train",
+    "volara>=2.4",
+    "daisy>=2.0.3",
+    "mwatershed>=0.6.1",
+    "funlib-geometry",
+    "funlib-persistence>=0.11",
+    "neuroglancer",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+mia-train = { path = "models/mia-train", editable = true }

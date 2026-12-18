@@ -1,0 +1,38 @@
+# Reference conda environment for LICONN neuron segmentation
+
+name: liconn-seg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.*
+  - pip
+  - pip:
+      # --- model ---
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.7.1 # CUDA 12.8 wheel
+      - safetensors==0.5.3
+      - huggingface_hub==0.34.4
+      # --- data / io ---
+      - zarr==3.1.6
+      - numcodecs==0.16.5
+      - numpy==2.4.2
+      - scipy==1.17.1
+      - scikit-image==0.26.0
+      - dask==2026.1.2
+      - pyyaml==6.0.3
+      - tqdm==4.67.3
+      - miao-io==0.4.2 
+      # --- blockwise postprocessing ---
+      - volara==1.0.4
+      - daisy==1.2.2
+      - mwatershed==0.5.4
+      - funlib-geometry==0.3.0
+      - funlib-math==0.1
+      - funlib-persistence==0.7.0
+      - pydantic==2.12.5
+      - networkx==3.6.1
+      - cython==3.0.11
+      # --- viewing ---
+      - neuroglancer==2.41.2
+      - matplotlib==3.10.8
+      - pytest==9.0.2

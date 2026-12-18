@@ -1,0 +1,2 @@
+run	method	neighborhood	block_size	extract_context	agglom_context	bias	weights	strides	randomized_strides	noise_eps	remove_debris	global_weights	min_segment_size
+mws_b-0.4_-0.9_gw-0.4_-0.6_min25k	volara_mws	[(1,0,0),(0,1,0),(0,0,1),(10,0,0),(0,10,0),(0,0,10)]	(128,128,128)	(12,12,12)	(10,10,10)	[-0.4,-0.4,-0.4,-0.9,-0.9,-0.9]	[1.0,1.0,1.0,0.9,0.9,0.9]	[(1,1,1),(1,1,1),(1,1,1),(5,5,5),(5,5,5),(5,5,5)]	true	1e-4	64	xyz_aff=(1.0,-0.4), lr_aff=(1.0,-0.6)	25000
